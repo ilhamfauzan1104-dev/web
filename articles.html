@@ -1,0 +1,75 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebDev Dark — Articles</title>
+  <meta name="description" content="Artikel tajam tentang web development: performa, aksesibilitas, dan arsitektur front-end." />
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="Logo" /><span>WebDev Dark</span></a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="articles.html">Articles</a>
+      <a href="tables.html">Tables</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main container article">
+  <h1>Artikel Web Development</h1>
+  <p class="meta">Kurasi tulisan yang fokus pada praktik nyata, bukan teori hafalan.</p>
+
+  <section class="card">
+    <h3>1) Arsitektur Front-end yang Tahan Lama</h3>
+    <p><strong>Goal:</strong> struktur project yang mudah di-scale dan dipahami tim.</p>
+    <pre><code>/src
+  /assets
+  /components
+  /styles
+  /utils
+index.html</code></pre>
+    <p><strong>Poin penting:</strong> pisahkan <em>presentational</em> vs <em>behavioral</em>, minimalkan global, dan dokumentasikan kontrak komponen.</p>
+  </section>
+
+  <section class="card">
+    <h3>2) CSS: Utility, Layering, dan Token</h3>
+    <p>Gunakan <em>design tokens</em> untuk warna, radius, dan shadow. Layering: base → utilities → components → overrides.</p>
+    <pre><code>:root { --radius: 16px; --brand: #8B5CF6; }
+.card { border-radius: var(--radius); }
+.btn  { background: var(--brand); }</code></pre>
+  </section>
+
+  <section class="card">
+    <h3>3) Vanilla JS Dengan Martabat</h3>
+    <p>Delegasi event, lazy init, dan modular kecil.</p>
+    <pre><code>document.body.addEventListener('click', (e) => {
+  if (e.target.matches('[data-action="like"]')) handleLike(e);
+});</code></pre>
+  </section>
+
+  <section class="card">
+    <h3>4) Aksesibilitas (a11y) Bukan Opsi</h3>
+    <ul>
+      <li>Kontras warna memadai.</li>
+      <li>Focus ring terlihat (jangan dihapus!).</li>
+      <li>Semantik HTML benar (nav, main, footer, etc).</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    © <span id="year"></span> WebDev Dark. All rights reserved.
+  </div>
+</footer>
+<script src="js/main.js"></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body>
+</html>

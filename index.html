@@ -1,0 +1,68 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebDev Dark — Home</title>
+  <meta name="description" content="Belajar Web Development modern dalam tema dark premium: HTML, CSS, JS, best practices, dan tutorial tabel interaktif." />
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="Logo" /><span>WebDev Dark</span></a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="articles.html">Articles</a>
+      <a href="tables.html">Tables</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main container">
+  <section class="hero">
+    <span class="badge">Dark • Modern • Performant</span>
+    <h1>Belajar Web Dev Tanpa Basa-basi</h1>
+    <p class="lead">Kumpulan artikel, best-practices, dan tutorial tabel interaktif pakai HTML, CSS, dan JavaScript murni. Clean code, arsitektur rapi, anti pemula vibes.</p>
+    <div class="cta">
+      <a class="button primary" href="articles.html">Baca Artikel</a>
+      <a class="button" href="tables.html">Lihat Tutorial Tabel</a>
+      <a class="button" href="about.html">Tentang Proyek</a>
+    </div>
+  </section>
+
+  <h2>Topik Unggulan</h2>
+  <div class="grid cols-3">
+    <div class="card">
+      <h3>Arsitektur Frontend</h3>
+      <p>Modularisasi, pengelolaan aset, strategi bundling ringan, dan pola struktur folder untuk skala proyek nyata.</p>
+    </div>
+    <div class="card">
+      <h3>CSS di Dunia Nyata</h3>
+      <p>Grid, Flexbox, strategi theming gelap, utilitas tipografi, dan micro-interactions yang halus.</p>
+    </div>
+    <div class="card">
+      <h3>Vanilla JS yang Serius</h3>
+      <p>State kecil, event delegation, aksesibilitas, performa DOM, dan progressive enhancement tanpa library.</p>
+    </div>
+  </div>
+
+  <h2>Code Sample</h2>
+  <pre><code>// Util DOM sederhana
+const $ = (q, el=document) => el.querySelector(q);
+const $$ = (q, el=document) => Array.from(el.querySelectorAll(q));</code></pre>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    © <span id="year"></span> WebDev Dark. Dibuat dengan HTML • CSS • JS.
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body>
+</html>

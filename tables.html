@@ -1,0 +1,154 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebDev Dark — Tables Tutorial</title>
+  <meta name="description" content="Langkah-langkah membuat tabel modern dengan HTML, CSS, dan JavaScript: sorting, filter, pagination, export CSV." />
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="Logo" /><span>WebDev Dark</span></a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="articles.html">Articles</a>
+      <a href="tables.html">Tables</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main container article">
+  <h1>Tabel Pro: HTML + CSS + JS</h1>
+  <p class="meta">Fitur: sorting kolom, filter, pagination, dan export CSV. Semua vanilla JS.</p>
+
+  <h2>1) HTML Struktur</h2>
+  <pre><code>&lt;div class="table-section"&gt;
+  &lt;div class="table-toolbar"&gt;
+    &lt;input type="search" class="input" placeholder="Cari..."&gt;
+    &lt;select class="select"&gt;
+      &lt;option value="all"&gt;Semua role&lt;/option&gt;
+      &lt;option value="admin"&gt;Admin&lt;/option&gt;
+      &lt;option value="editor"&gt;Editor&lt;/option&gt;
+      &lt;option value="viewer"&gt;Viewer&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;select class="select" data-pagesize&gt;
+      &lt;option&gt;8&lt;/option&gt;
+      &lt;option&gt;16&lt;/option&gt;
+      &lt;option&gt;32&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;button class="button" data-export&gt;Export CSV&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="table-wrap"&gt;
+    &lt;table class="table-pro" id="users"&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th data-key="0"&gt;Name&lt;/th&gt;
+          &lt;th data-key="1"&gt;Email&lt;/th&gt;
+          &lt;th data-key="2"&gt;Role&lt;/th&gt;
+          &lt;th data-key="3"&gt;Joined&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;...rows...&lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+  &lt;div class="table-toolbar" style="justify-content:space-between"&gt;
+    &lt;div class="count"&gt;&lt;/div&gt;
+    &lt;div class="paginate"&gt;
+      &lt;button class="button" data-prev&gt;Prev&lt;/button&gt;
+      &lt;button class="button" data-next&gt;Next&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+  <h2>2) CSS Styling Inti</h2>
+  <pre><code>.table-wrap { overflow:auto; background:#0b1220; }
+.table-pro thead th { position:sticky; top:0; background:#0f1622; }</code></pre>
+
+  <h2>3) JavaScript Interaktif</h2>
+  <pre><code>class TablePro {
+  constructor(root) { /* sorting, filter, paging, export */ }
+  render() { /* mount rows per page */ }
+}</code></pre>
+
+  <hr>
+
+  <section class="table-section card">
+    <div class="table-toolbar">
+      <input type="search" class="input" placeholder="Cari user..." />
+      <select class="select">
+        <option value="all">Semua role</option>
+        <option value="admin">Admin</option>
+        <option value="editor">Editor</option>
+        <option value="viewer">Viewer</option>
+      </select>
+      <select class="select" data-pagesize>
+        <option>8</option>
+        <option>16</option>
+        <option>32</option>
+      </select>
+      <button class="button" data-export>Export CSV</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table-pro" id="users">
+        <thead>
+          <tr>
+            <th data-key="0" title="Sort by name">Name</th>
+            <th data-key="1" title="Sort by email">Email</th>
+            <th data-key="2" title="Sort by role">Role</th>
+            <th data-key="3" title="Sort by join date">Joined</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-role="admin"><td>Alya N.</td><td>alya@site.com</td><td>admin</td><td>2023-10-02</td></tr>
+          <tr data-role="editor"><td>Bimo R.</td><td>bimo@site.com</td><td>editor</td><td>2024-01-11</td></tr>
+          <tr data-role="viewer"><td>Citra P.</td><td>citra@site.com</td><td>viewer</td><td>2022-12-20</td></tr>
+          <tr data-role="viewer"><td>Dion Y.</td><td>dion@site.com</td><td>viewer</td><td>2023-08-05</td></tr>
+          <tr data-role="admin"><td>Elisa K.</td><td>elisa@site.com</td><td>admin</td><td>2024-06-18</td></tr>
+          <tr data-role="editor"><td>Fajar M.</td><td>fajar@site.com</td><td>editor</td><td>2023-09-14</td></tr>
+          <tr data-role="viewer"><td>Gina S.</td><td>gina@site.com</td><td>viewer</td><td>2024-02-03</td></tr>
+          <tr data-role="admin"><td>Hana L.</td><td>hana@site.com</td><td>admin</td><td>2022-07-23</td></tr>
+          <tr data-role="editor"><td>Iman T.</td><td>iman@site.com</td><td>editor</td><td>2023-11-01</td></tr>
+          <tr data-role="viewer"><td>Joko W.</td><td>joko@site.com</td><td>viewer</td><td>2024-03-29</td></tr>
+          <tr data-role="admin"><td>Kina D.</td><td>kina@site.com</td><td>admin</td><td>2025-01-08</td></tr>
+          <tr data-role="viewer"><td>Lala O.</td><td>lala@site.com</td><td>viewer</td><td>2023-05-16</td></tr>
+          <tr data-role="editor"><td>Miko P.</td><td>miko@site.com</td><td>editor</td><td>2022-11-09</td></tr>
+          <tr data-role="viewer"><td>Nara Q.</td><td>nara@site.com</td><td>viewer</td><td>2024-07-02</td></tr>
+          <tr data-role="admin"><td>Omar R.</td><td>omar@site.com</td><td>admin</td><td>2023-03-30</td></tr>
+          <tr data-role="editor"><td>Pita S.</td><td>pita@site.com</td><td>editor</td><td>2025-04-12</td></tr>
+          <tr data-role="viewer"><td>Qori T.</td><td>qori@site.com</td><td>viewer</td><td>2022-09-01</td></tr>
+          <tr data-role="viewer"><td>Rama U.</td><td>rama@site.com</td><td>viewer</td><td>2023-01-27</td></tr>
+          <tr data-role="admin"><td>Sinta V.</td><td>sinta@site.com</td><td>admin</td><td>2024-12-09</td></tr>
+          <tr data-role="editor"><td>Tio W.</td><td>tio@site.com</td><td>editor</td><td>2022-06-22</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-toolbar" style="justify-content:space-between">
+      <div class="count"></div>
+      <div class="paginate">
+        <button class="button" data-prev>Prev</button>
+        <button class="button" data-next>Next</button>
+      </div>
+    </div>
+  </section>
+
+  <h2>4) Bonus: Export CSV</h2>
+  <p>Gunakan tombol <kbd>Export CSV</kbd> untuk mengekspor data yang sedang terfilter & tersortir.</p>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    © <span id="year"></span> WebDev Dark. Build untuk performa + UX.
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body>
+</html>

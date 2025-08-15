@@ -1,0 +1,54 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebDev Dark — About</title>
+  <meta name="description" content="Tentang proyek WebDev Dark: filosofi desain, fokus materi, dan lisensi." />
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="Logo" /><span>WebDev Dark</span></a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="articles.html">Articles</a>
+      <a href="tables.html">Tables</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main container article">
+  <h1>Tentang Proyek</h1>
+  <p class="meta">Dark theme, modern UI, fokus ke materi berkualitas.</p>
+  <p><strong>Kenapa dark?</strong> Fokus ke konten, kurangi glare, dan more premium feel. Semua komponen dibuat dari nol: tanpa framework, tanpa dep eksternal.</p>
+  <h2>Filosofi</h2>
+  <ul>
+    <li><strong>Minimal namun niat:</strong> hanya fitur yang benar-benar bermakna.</li>
+    <li><strong>Progressive enhancement:</strong> tanpa JS pun konten tetap terbaca.</li>
+    <li><strong>Aksesible:</strong> kontras cukup, fokus jelas, semantik benar.</li>
+  </ul>
+  <h2>Lisensi</h2>
+  <p>MIT License—bebas pakai, ubah, dan distribusikan.</p>
+  <pre><code>MIT License
+Copyright (c) {YEAR}
+Permission is hereby granted, free of charge, to any person obtaining a copy
+...</code></pre>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    © <span id="year"></span> WebDev Dark. MIT License.
+  </div>
+</footer>
+<script src="js/main.js"></script>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelector('pre code').innerHTML = document.querySelector('pre code').innerHTML.replace('{YEAR}', new Date().getFullYear());
+</script>
+</body>
+</html>
